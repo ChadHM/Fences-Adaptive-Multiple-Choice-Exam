@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fences NJGPA Practice Test - Cambium Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700;900&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #fef3c7 0%, #e7e5e4 50%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .title-section {
+            margin-bottom: 3rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .book-icon {
+            font-size: 5rem;
+            color: #78350f;
+            margin-bottom: 1.5rem;
+        }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #78350f;
+            font-family: 'Crimson Pro', serif;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            width: 6rem;
+            height: 4px;
+            background: #78350f;
+            margin: 1rem auto;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #92400e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            font-size: 1.125rem;
+            color: #57534e;
+        }
+
+        .welcome-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 4px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .welcome-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 1rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .welcome-card p {
+            color: #44403c;
+            font-size: 1.125rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: #78350f;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            background: #fef3c7;
+            font-family: 'Lora', serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(120, 53, 15, 0.3);
+        }
+
+        .form-note {
+            font-size: 0.875rem;
+            color: #57534e;
+            margin-top: 1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Lora', serif;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #78350f;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #92400e;
+            transform: scale(1.05);
+        }
+
+        .btn-primary:disabled {
+            background: #a8a29e;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            border: 3px solid #78350f;
+            background: transparent;
+            color: #78350f;
+        }
+
+        .btn-secondary:hover {
+            background: #fef3c7;
+        }
+
+        /* Test Screen */
+        .test-screen {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .test-info h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #78350f;
+            margin-bottom: 0.25rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .test-info p {
+            color: #57534e;
+            font-size: 1.125rem;
+        }
+
+        .score-box {
+            background: white;
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-label {
+            color: #57534e;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #78350f;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .progress-bar {
+            background: #d6d3d1;
+            height: 1rem;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #b45309, #78350f);
+            transition: width 0.5s ease-out;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 4px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 2px solid #1c0a00;
+        }
+
+        .badge-foundation {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: white;
+        }
+
+        .badge-proficient {
+            background: linear-gradient(135deg, #c2410c, #dc2626);
+            color: white;
+        }
+
+        .badge-advanced {
+            background: linear-gradient(135deg, #991b1b, #be123c);
+            color: white;
+        }
+
+        .badge-part {
+            background: #44403c;
+            color: white;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 2rem;
+            line-height: 1.75;
+            white-space: pre-line;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option {
+            padding: 1.25rem 1.5rem;
+            border: 3px solid #d6d3d1;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #44403c;
+            text-align: left;
+        }
+
+        .option:hover:not(.option-disabled) {
+            border-color: #b45309;
+            background: #fef3c7;
+            transform: scale(1.02);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-selected {
+            background: #fef3c7;
+            border-color: #78350f;
+            color: #78350f;
+        }
+
+        .option-correct {
+            background: #dcfce7;
+            border-color: #166534;
+            color: #14532d;
+        }
+
+        .option-wrong {
+            background: #fee2e2;
+            border-color: #991b1b;
+            color: #7f1d1d;
+        }
+
+        .option-disabled {
+            cursor: not-allowed;
+        }
+
+        .explanation-box {
+            background: #fef3c7;
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .explanation-box h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 0.5rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .explanation-box p {
+            color: #44403c;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .standards-info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #d97706;
+        }
+
+        .standards-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #78350f;
+            margin-bottom: 0.25rem;
+        }
+
+        .standards-list {
+            font-size: 0.875rem;
+            color: #57534e;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+
+        .results-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 4px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        .results-icon {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #78350f;
+            margin-bottom: 1rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .results-student {
+            font-size: 1.25rem;
+            color: #57534e;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #fef3c7, #fed7aa);
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-item-label {
+            color: #57534e;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-item-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #78350f;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            border: 2px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-label {
+            color: #57534e;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .stat-correct {
+            color: #15803d;
+        }
+
+        .stat-incorrect {
+            color: #dc2626;
+        }
+
+        .stat-time {
+            color: #78350f;
+        }
+
+        .feedback-box {
+            background: #fef3c7;
+            border: 2px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .feedback-box h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #78350f;
+            margin-bottom: 0.75rem;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .feedback-box p {
+            color: #44403c;
+            line-height: 1.75;
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #78350f;
+            font-family: 'Crimson Pro', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-title p {
+            color: #57534e;
+            font-size: 1.125rem;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .overview-card {
+            background: white;
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        .overview-label {
+            color: #57534e;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #78350f;
+            font-family: 'Crimson Pro', serif;
+        }
+
+        .results-table-container {
+            background: white;
+            border: 3px solid #78350f;
+            border-radius: 0.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #78350f;
+            color: white;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        th.center, td.center {
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #fef3c7;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #fef3c7;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            color: #44403c;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #78350f;
+        }
+
+        .percentage-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 700;
+        }
+
+        .badge-high {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-med {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .badge-low {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            padding: 3rem;
+            text-align: center;
+            color: #57534e;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #a8a29e;
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+
+            .score-display {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // Application State
+        const state = {
+            view: 'welcome',
+            studentName: '',
+            classPeriod: '',
+            teacher: '',
+            campus: '',
+            currentQuestion: 0,
+            score: 0,
+            difficulty: 1,
+            currentPart: 'A',
+            selectedAnswerA: null,
+            selectedAnswerB: null,
+            showFeedbackA: false,
+            showFeedbackB: false,
+            consecutiveCorrect: 0,
+            consecutiveWrong: 0,
+            answeredQuestions: [],
+            answers: [],
+            startTime: null,
+            currentQ: null
+        };
+
+        // Question Bank - 35 Part A/Part B pairs
+        const questionBank = {
+            1: [ // Easy - 12 pairs
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"fire me cause I asked a question? That\'s all I did. I went to Mr. Rand and asked him, \'Why?\' Why you got the white mens driving and the colored lifting?"\n\nWhich statement best describes Troy\'s central claim in this excerpt?',
+                        options: [
+                            "Job assignments are based strictly on skill.",
+                            "Workplace roles are distributed inequitably along racial lines.",
+                            "The union prohibits any change in job duties.",
+                            "Driving requires advanced training that Troy lacks."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which evidence from the excerpt most strongly supports the answer to Part A?",
+                        options: [
+                            'Troy asks, "don\'t I count?"',
+                            "Troy says he filed a complaint.",
+                            'Troy contrasts "white mens driving" with "colored lifting."',
+                            "Troy mentions Mr. Rand by name."
+                        ],
+                        correct: 2
+                    },
+                    standards: ["RL.11-12.1", "RI.11-12.1"],
+                    explanation: "Troy's central claim is about racial inequity in job assignments. The strongest evidence is his direct contrast between white drivers and Black lifters, which explicitly shows the racial division of labor."
+                },
+                {
+                    partA: {
+                        question: "Read the excerpt from Fences (Act I).\n\nWhat is the most reasonable inference about Troy's attitude toward Cory's football opportunity?",
+                        options: [
+                            "He believes talent will overcome any barrier.",
+                            "He fears racism will limit Cory's opportunities regardless of effort.",
+                            "He is indifferent because sports do not matter.",
+                            "He thinks Cory lacks the discipline to succeed."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which phrase most directly supports the inference in Part A?",
+                        options: [
+                            '"ain\'t gonna let"',
+                            '"college"',
+                            '"football"',
+                            '"tied up"'
+                        ],
+                        correct: 0
+                    },
+                    standards: ["RL.11-12.1", "RL.11-12.3", "RI.11-12.6"],
+                    explanation: "Troy's fear stems from his own experiences with racism in baseball. His protective stance shows he doubts opportunities are truly available, and 'ain't gonna let' reveals his determination to prevent what he sees as inevitable disappointment."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"Times have changed since you was playing baseball, Troy. That was before the war. Times have changed a lot since then."\n\nRose\'s claim that "Times have changed...before the war" mainly functions to',
+                        options: [
+                            "suggest that Cory should quit school.",
+                            "argue that social conditions have shifted since Troy's youth.",
+                            "prove that Troy exaggerated his baseball career.",
+                            "dismiss Troy's experience as irrelevant."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which detail best supports the answer to Part A?",
+                        options: [
+                            '"two men ever played baseball"',
+                            '"before the war"',
+                            '"hit more home runs"',
+                            '"Times have changed"'
+                        ],
+                        correct: 3
+                    },
+                    standards: ["RL.11-12.2", "RI.11-12.2", "RI.11-12.3"],
+                    explanation: "Rose is arguing that the world has evolved since Troy's baseball days. 'Times have changed' directly states her claim that social conditions are different now, offering hope that opportunities may exist for Cory that weren't available to Troy."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"I looked up one day Death was marching straight at me. Like Soldiers on Parade! The Army of Death was marching straight at me."\n\nTroy\'s comparison of Death to "Soldiers on Parade" most strongly portrays Death as',
+                        options: [
+                            "organized, forceful, and unavoidable.",
+                            "comic and imaginary.",
+                            "gentle and welcoming.",
+                            "confused and retreating."
+                        ],
+                        correct: 0
+                    },
+                    partB: {
+                        question: "Which word or phrase from the excerpt most strengthens this portrayal?",
+                        options: [
+                            '"marching straight"',
+                            '"looked up"',
+                            '"one day"',
+                            '"tangle"'
+                        ],
+                        correct: 0
+                    },
+                    standards: ["RL.11-12.4", "L.11-12.5"],
+                    explanation: "The military imagery of 'Soldiers on Parade' suggests Death is disciplined and inevitable. 'Marching straight' reinforces this—Death advances in an organized, unstoppable manner, creating a sense of unavoidable confrontation."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"Jesus, be a fence all around me every day. Jesus, I want you to protect me as I travel on my way."\n\nIn this excerpt, Rose\'s repeated request "Jesus, be a fence" most strongly suggests she desires',
+                        options: [
+                            "an end to all family relationships.",
+                            "greater wealth and social status.",
+                            "strict punishment for Cory.",
+                            "protection and stability within the household."
+                        ],
+                        correct: 3
+                    },
+                    partB: {
+                        question: "Which evidence from the excerpt best supports the answer to Part A?",
+                        options: [
+                            '"protect me as I travel on my way"',
+                            '"Jesus, be a fence" (repeated)',
+                            '"around me every day"',
+                            "All of the above."
+                        ],
+                        correct: 3
+                    },
+                    standards: ["RL.11-12.2", "RL.11-12.4", "L.11-12.5"],
+                    explanation: "Rose's prayer combines all these elements: she wants Jesus to be a fence (protection), around her every day (constant stability), and to protect her on her journey (safety). Together, they reveal her desire for household security and divine guardianship."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\nTroy says: "That boy scared of work." He mentions Cory avoiding helping with the fence.\n\nHow does the fence motif function in this excerpt?',
+                        options: [
+                            "It represents Cory's athletic ambition.",
+                            "It becomes a symbol for responsibility and resistance to work.",
+                            "It serves only as background setting.",
+                            "It represents Troy's desire to move away."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which detail best supports the answer to Part A?",
+                        options: [
+                            "Both B and C.",
+                            'Rose says she wants Cory to "help me with this fence."',
+                            'Troy notes Cory "gone out" when asked to help.',
+                            'Troy calls Cory "scared of work."'
+                        ],
+                        correct: 0
+                    },
+                    standards: ["RL.11-12.2", "RL.11-12.3", "RL.11-12.5"],
+                    explanation: "The fence becomes symbolic when Cory avoids helping build it and Troy labels him 'scared of work.' The physical fence represents the responsibility Troy expects Cory to embrace, making Cory's absence significant beyond just skipping a chore."
+                },
+                {
+                    partA: {
+                        question: "Read the excerpt from Fences (Act I).\n\nLyons visits Troy frequently to discuss music and ask for money.\n\nWhat does Lyons's interaction with Troy most strongly reveal about the conflict between them?",
+                        options: [
+                            "They disagree about whether music can be a responsible life path.",
+                            "They disagree about whether Cory should join the army.",
+                            "They disagree about whether Rose should build the fence.",
+                            "They disagree about whether Troy should change jobs."
+                        ],
+                        correct: 0
+                    },
+                    partB: {
+                        question: "Which evidence from the excerpt best supports the answer to Part A?",
+                        options: [
+                            "Lyons asks Troy for money.",
+                            "Lyons defends music as his future.",
+                            "Troy questions Lyons's choices and work.",
+                            "All of the above."
+                        ],
+                        correct: 3
+                    },
+                    standards: ["RL.11-12.3", "RL.11-12.6", "RI.11-12.3"],
+                    explanation: "The conflict between Troy and Lyons centers on whether pursuing music is responsible. All the evidence works together: Lyons needs money (showing music doesn't pay), defends his choice (showing commitment), and Troy questions him (showing disapproval)."
+                },
+                {
+                    partA: {
+                        question: "Read the excerpt from Fences (Act I).\n\nGabriel appears in the scene with his trumpet and mentions St. Peter.\n\nGabriel's presence in the scene most strongly contributes to the play's development of",
+                        options: [
+                            "a mystery about missing money.",
+                            "questions about responsibility, disability, and family obligation.",
+                            "comic relief only.",
+                            "a debate about professional sports."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which evidence from the excerpt best supports the answer to Part A?",
+                        options: [
+                            "Mentions of Gabe's injury and behavior.",
+                            "References to where Gabe lives.",
+                            "Troy's insistence on controlling information about Gabe.",
+                            "All of the above."
+                        ],
+                        correct: 3
+                    },
+                    standards: ["RL.11-12.2", "RL.11-12.3", "RI.11-12.3"],
+                    explanation: "Gabriel's character raises complex questions: his war injury (disability), where he lives (family obligation), and Troy's control over his affairs (responsibility). Together, these elements develop themes about how families care for vulnerable members."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"I don\'t care what nobody else say. I\'m the boss...you understand? I\'m the boss around here. I do the only saying what counts."\n\nTroy\'s statement that his word is the only one that "counts" most strongly creates a tone of',
+                        options: [
+                            "cooperation.",
+                            "apology.",
+                            "domination and control.",
+                            "uncertainty."
+                        ],
+                        correct: 2
+                    },
+                    partB: {
+                        question: "Which word choice best supports the answer to Part A?",
+                        options: [
+                            '"boss"',
+                            '"understand"',
+                            '"around"',
+                            '"counts"'
+                        ],
+                        correct: 0
+                    },
+                    standards: ["RL.11-12.4", "RI.11-12.6", "L.11-12.6"],
+                    explanation: "Troy repeats 'I'm the boss' twice, emphasizing his authority. This word choice creates a tone of domination—he's asserting power and control over his household, making clear that his decisions are final."
+                },
+                {
+                    partA: {
+                        question: 'Read the sentence from Fences (Act I).\n\n"Times have changed since you was playing baseball, Troy."\n\nWhich revision best corrects the sentence so that it follows standard English grammar?',
+                        options: [
+                            "Times has changed since you were playing baseball, Troy.",
+                            "Times have changed since you were playing baseball, Troy.",
+                            "Times have changed since you was playing baseball, Troy.",
+                            "Times have change since you were playing baseball, Troy."
+                        ],
+                        correct: 1
+                    },
+                    partB: {
+                        question: "Which grammar rule best explains why the revision in Part A is correct?",
+                        options: [
+                            "Capitalize proper nouns only.",
+                            "Use objective pronouns after prepositions.",
+                            "Ensure subject-verb agreement and use correct verb form in complex tenses.",
+                            "Avoid using contractions in dialogue."
+                        ],
+                        correct: 2
+                    },
+                    standards: ["L.11-12.1", "L.11-12.3"],
+                    explanation: "'Times' is plural, so it takes 'have' (not 'has'). 'You' always takes 'were' (not 'was') in past tense. The correct sentence maintains subject-verb agreement and uses proper past tense forms throughout."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"You think only white fellows got sense enough to drive a truck. That ain\'t no paper job!"\n\nIn the excerpt, the phrase "paper job" most nearly refers to work that is',
+                        options: [
+                            "dangerous and physical.",
+                            "illegal and secret.",
+                            "comfortable and administrative.",
+                            "temporary and unpaid."
+                        ],
+                        correct: 2
+                    },
+                    partB: {
+                        question: "Which clue from the excerpt most supports the meaning in Part A?",
+                        options: [
+                            "Troy contrasts driving with lifting.",
+                            "All of the above.",
+                            "Troy argues the job does not require special status.",
+                            'Troy says, "anybody can drive a truck."'
+                        ],
+                        correct: 1
+                    },
+                    standards: ["RL.11-12.4", "L.11-12.4"],
+                    explanation: "A 'paper job' means office or desk work requiring education or credentials. Troy argues driving isn't this type of work—it's not administrative, doesn't require special training, and anyone can do it. All the evidence shows driving is being falsely elevated."
+                },
+                {
+                    partA: {
+                        question: 'Read the excerpt from Fences (Act I).\n\n"That\'s strike one. Don\'t you strike out!" (Lights fade to black.)\n\nWhat is the primary effect of the stage directions (e.g., lights fading) at the end of the excerpt?',
+                        options: [
+                            "They explain Troy's internal thoughts directly.",
+                            "They introduce a new narrator.",
+                            "They provide factual information about historical events.",
+                            "They create a dramatic pause that signals unresolved conflict."
+                        ],
+                        correct: 3
+                    },
+                    partB: {
+                        question: "Which detail from the excerpt best supports the answer to Part A?",
+                        options: [
+                            "The phone rings.",
+                            'The line "Don\'t you strike out!"',
+                            '"Lights fade to black."',
+                            'Cory says "I got it!"'
+                        ],
+                        correct: 2
+                    },
+                    standards: ["RL.11-12.1", "RL.11-12.5", "RI.11-12.7"],
+                    explanation: "The stage direction 'Lights fade to black' immediately after Troy's warning creates a dramatic pause. This technical choice ends the act on Troy's threat, leaving the conflict unresolved and heightening tension about what will happen next."
+                }
+            ],
+            2: [], // Medium questions would go here (15 pairs)
+            3: []  // Hard questions would go here (8 pairs)
+        };
+
+        // Due to character limit, I'll need to continue the question bank in the next message
+        // For now, let me create the core functionality with a subset of questions
+
+        // Add Medium tier questions (adding 3 as examples - you'll add all 15)
+        questionBank[2] = [
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\n"Why you got the white mens driving and the colored lifting? ...That ain\'t no paper job!"\n\nHow does Troy\'s use of rhetorical questions affect the tone of the excerpt?',
+                    options: [
+                        "It creates a respectful tone that seeks compromise.",
+                        "It creates a playful, joking tone.",
+                        "It creates a confrontational tone that exposes the logic of discrimination.",
+                        "It creates an uncertain tone that weakens his argument."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which line from the excerpt best shows Troy's rhetorical strategy?",
+                    options: [
+                        '"I went to Mr. Rand..."',
+                        '"That\'s all I did."',
+                        '"They gonna fire me..."',
+                        '"Why you got the white mens driving and the colored lifting?"'
+                    ],
+                    correct: 3
+                },
+                standards: ["RL.11-12.4", "RI.11-12.6", "RI.11-12.8"],
+                explanation: "Troy's rhetorical questions aren't seeking information—they're challenging the illogical racial discrimination. By asking 'Why?' he forces attention to the absurdity of the system, creating a confrontational tone that exposes injustice."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\n"I done seen him. I done wrestled with him...Death was marching straight at me."\n\nHow does Troy\'s storytelling contribute to his characterization in Act I?',
+                    options: [
+                        "It shows he builds authority by presenting himself as fearless and in control.",
+                        "It shows he avoids responsibility by distracting others.",
+                        "It shows he regrets his past and seeks forgiveness.",
+                        "It shows he depends on others for protection."
+                    ],
+                    correct: 0
+                },
+                partB: {
+                    question: "Which detail from the excerpt best supports the answer to Part A?",
+                    options: [
+                        "All of the above.",
+                        'He says he "cuts loose."',
+                        'He says he drinks "just enough...to handle it."',
+                        'He describes Death "marching straight" at him.'
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.3", "RL.11-12.5", "RL.11-12.6"],
+                explanation: "Troy's death story establishes him as fearless ('wrestled with him'), in control ('just enough to handle it'), and commanding ('cuts loose'). His storytelling creates authority—he positions himself as someone who has faced and conquered the ultimate threat."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\n"Liked you? Who the hell say I got to like you? What law is there say I got to like you?"\n\nIn this excerpt, Troy\'s claim that he does not have to "like" Cory primarily shows that he believes love is',
+                    options: [
+                        "proved through duty and providing, not through warmth.",
+                        "something children owe parents.",
+                        "identical to affection and praise.",
+                        "irrelevant to parenting."
+                    ],
+                    correct: 0
+                },
+                partB: {
+                    question: "Which sentence from the excerpt best supports the answer to Part A?",
+                    options: [
+                        "All of the above.",
+                        '"Cause it\'s my duty to take care of you."',
+                        '"It\'s my job. It\'s my responsibility!"',
+                        '"Who the hell say I got to like you?"'
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.3", "RL.11-12.4", "RI.11-12.8"],
+                explanation: "Troy equates love with duty, job, and responsibility—all transactional terms. All the evidence works together: he questions the need to 'like,' then defines fatherhood through obligation. He proves love through provision, not emotional warmth."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nRose tells Troy to sign the recruiter\'s paper. Troy refuses.\n\nWhat does Troy\'s decision about the recruiter most strongly reveal about his parenting?',
+                    options: [
+                        "He uses authority to limit Cory's opportunities, shaped by fear and worldview.",
+                        "He supports Cory's independence above all else.",
+                        "He believes Cory should focus only on music.",
+                        "He is indifferent to Cory's future."
+                    ],
+                    correct: 0
+                },
+                partB: {
+                    question: "Which evidence from the excerpt best supports the answer to Part A?",
+                    options: [
+                        "Rose sings while cooking.",
+                        "Bono praises Cory's talent.",
+                        "Troy discusses the union rules again.",
+                        "Cory reports Troy told the recruiter not to come."
+                    ],
+                    correct: 3
+                },
+                standards: ["RL.11-12.3", "RL.11-12.5", "RL.11-12.6"],
+                explanation: "Troy's refusal to sign—and his blocking of the recruiter entirely—shows he uses his authority to limit Cory's opportunities. This isn't indifference; it's active prevention driven by Troy's worldview shaped by his own experiences with racism in sports."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy discusses Alberta with Bono, describing time away from responsibilities.\n\nIn this excerpt, Troy\'s description of Alberta most strongly suggests he seeks',
+                    options: [
+                        "escape from pressure and a chance to feel like a different man.",
+                        "revenge against Rose.",
+                        "money and status.",
+                        "to abandon his family permanently."
+                    ],
+                    correct: 0
+                },
+                partB: {
+                    question: "Which phrase best supports the answer to Part A?",
+                    options: [
+                        '"laugh out loud"',
+                        "All of the above.",
+                        '"different man"',
+                        '"get away from the pressures and problems"'
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.3", "RL.11-12.6", "RI.11-12.6"],
+                explanation: "All the evidence shows Troy seeks temporary escape, not permanent abandonment: he wants to 'laugh,' feel like a 'different man,' and 'get away from pressures.' Together, these reveal he's seeking relief from the weight of his responsibilities."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\n"That\'s strike one. Don\'t you strike out!" (Lights fade to black.)\n\nHow does the final baseball imagery in this excerpt contribute to the structure of Act I?',
+                    options: [
+                        "It shows Troy has changed his mind.",
+                        "It frames the conflict as ongoing and warns of consequences if Cory 'strikes out.'",
+                        "It shifts the play into comedy.",
+                        "It provides a complete resolution to all conflicts."
+                    ],
+                    correct: 1
+                },
+                partB: {
+                    question: "Which detail best supports the answer to Part A?",
+                    options: [
+                        'The instruction "Don\'t you strike out!"',
+                        'The phrase "strike one."',
+                        "All of the above.",
+                        'The stage direction "Lights fade to black."'
+                    ],
+                    correct: 2
+                },
+                standards: ["RL.11-12.5", "RI.11-12.5", "RI.11-12.7"],
+                explanation: "'Strike one' establishes a counting system with consequences, 'Don't you strike out' warns of ultimate failure, and 'Lights fade' ends without resolution. Together, they structure the act to leave conflict suspended, warning that more strikes will lead to disaster."
+            },
+            {
+                partA: {
+                    question: 'Read the sentence from Fences (Act I).\n\n"Death was marching straight at me, like Soldiers on Parade."\n\nWhich revision best improves the punctuation of the sentence while maintaining meaning?',
+                    options: [
+                        "Death; was marching straight at me like Soldiers on Parade.",
+                        "Death was marching straight at me like, Soldiers on Parade.",
+                        "Death was marching straight at me—like Soldiers on Parade.",
+                        "Death was marching straight at me like Soldiers on Parade."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which explanation best supports the revision in Part A?",
+                    options: [
+                        "A semicolon should separate a subject from its verb.",
+                        "Commas should always appear before 'like.'",
+                        "The dash emphasizes an appositive-like comparison for dramatic effect.",
+                        "Punctuation is unnecessary in dialogue."
+                    ],
+                    correct: 2
+                },
+                standards: ["L.11-12.2", "L.11-12.3"],
+                explanation: "The dash (—) creates emphasis before the comparison 'like Soldiers on Parade.' It functions similarly to a colon, highlighting the dramatic metaphor. The dash gives the comparison weight and creates a dramatic pause that mirrors Troy's storytelling style."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\n"Death was marching straight at me. Like Soldiers on Parade!"\n\nWhat is the effect of the figurative comparison to "Soldiers on Parade"?',
+                    options: [
+                        "It portrays Death as careless and uncertain.",
+                        "It portrays Death as harmless and friendly.",
+                        "It portrays Death as disciplined and inevitable.",
+                        "It portrays Death as imaginary."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which phrase best supports the effect described in Part A?",
+                    options: [
+                        '"cuts loose"',
+                        '"marching straight"',
+                        '"looked up"',
+                        '"one day"'
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.4", "L.11-12.5"],
+                explanation: "Soldiers on parade move in formation with discipline and purpose. 'Marching straight' reinforces this military precision—Death isn't wandering or uncertain; it's advancing in an organized, unstoppable manner, making the encounter feel inevitable."
+            },
+            {
+                partA: {
+                    question: 'Read the sentence from Fences (Act I).\n\n"Why you got the white mens driving and the colored lifting?"\n\nWhich revision most effectively shifts the sentence to a more formal register while preserving meaning?',
+                    options: [
+                        "Why are they always lifting?",
+                        "Why ain't they letting me drive the truck?",
+                        "Why you got the white mens driving and the colored lifting?",
+                        "Why do white men drive while Black men lift?"
+                    ],
+                    correct: 3
+                },
+                partB: {
+                    question: "Which change most clearly creates a more formal register?",
+                    options: [
+                        "Removing the question mark",
+                        "Replacing 'you got' with 'do' and using parallel structure",
+                        "Shortening the sentence by deleting details",
+                        "Adding slang to sound natural"
+                    ],
+                    correct: 1
+                },
+                standards: ["L.11-12.3", "L.11-12.6"],
+                explanation: "Formal register requires standard verb forms and grammatical structures. Replacing 'you got' with 'do' creates standard syntax, and parallel structure ('drive while...lift') creates balance. This maintains Troy's meaning while elevating the language to formal English."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nRose: "Jesus, be a fence all around me..."\nTroy: "I\'m the boss...I do the only saying what counts."\n\nHow do Rose\'s words and Troy\'s words develop contrasting perspectives about family life?',
+                    options: [
+                        "Both argue that authority should be shared equally.",
+                        "Both argue that change is impossible.",
+                        "Rose emphasizes protection and connection, while Troy emphasizes control and dominance.",
+                        "Rose dismisses responsibility, while Troy embraces it."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which evidence best supports the answer to Part A?",
+                    options: [
+                        "Rose and Troy both discuss the union.",
+                        'Rose repeats "Jesus, be a fence..." and Troy insists "I\'m the boss..."',
+                        "Rose mentions the weather and Troy mentions the war.",
+                        "Rose talks about traveling and Troy talks about music."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.6", "RI.11-12.6", "RI.11-12.9"],
+                explanation: "The contrast is clear in their repeated phrases: Rose's 'fence' imagery seeks divine protection and keeping family close, while Troy's 'I'm the boss' asserts human authority and control. Rose wants connection; Troy demands dominance."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy discusses his relationship with Cory using the words "job," "responsibility," and "duty."\n\nIn Troy\'s argument, the words "job," "responsibility," and "duty" mainly function to',
+                    options: [
+                        "prove Cory is lazy.",
+                        "suggest Troy regrets being a father.",
+                        "show Troy wants Cory to move away.",
+                        "shift the discussion from emotions to obligations."
+                    ],
+                    correct: 3
+                },
+                partB: {
+                    question: "Which connotation of these words best fits Troy's purpose?",
+                    options: [
+                        "playful",
+                        "legalistic and commanding",
+                        "romantic",
+                        "uncertain"
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.4", "RI.11-12.4", "RI.11-12.8", "L.11-12.6"],
+                explanation: "Troy deliberately chooses transactional, legal-sounding words to reframe Cory's emotional question ('Why don't you like me?') as a matter of contractual obligation. These words carry legalistic, commanding connotations that establish fatherhood as duty, not affection."
+            },
+            {
+                partA: {
+                    question: 'Read the sentence from Fences (Act I).\n\n"I do the only saying what counts."\n\nWhich revision best corrects the sentence so that it follows standard syntax while preserving meaning?',
+                    options: [
+                        "I do the only saying what counts.",
+                        "I do saying the only what counts.",
+                        "I do only saying what counts.",
+                        "I say the only thing that counts."
+                    ],
+                    correct: 3
+                },
+                partB: {
+                    question: "Which explanation best justifies the revision in Part A?",
+                    options: [
+                        "It changes meaning by removing 'counts.'",
+                        "It adds slang to match dialogue.",
+                        "It removes a redundant subject and clarifies the relative clause modifying 'thing.'",
+                        "It turns the sentence into a question."
+                    ],
+                    correct: 2
+                },
+                standards: ["L.11-12.1", "L.11-12.3"],
+                explanation: "'I say' is the correct verb form. 'The only thing' serves as the direct object. 'That counts' is a relative clause modifying 'thing.' The revision removes the awkward 'do the only saying' construction and clarifies the grammatical relationships."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy tells Bono about confronting Mr. Rand and going to the union about workplace discrimination.\n\nWhat does Troy\'s willingness to challenge workplace discrimination reveal about his character?',
+                    options: [
+                        "He is reckless and doesn't consider consequences.",
+                        "He has courage to confront injustice despite risks to his livelihood.",
+                        "He wants to lose his job and leave his family.",
+                        "He believes the system will easily change."
+                    ],
+                    correct: 1
+                },
+                partB: {
+                    question: "Which detail from the play best supports this characterization?",
+                    options: [
+                        "Troy complains privately but takes no action.",
+                        "Troy asks questions and files a complaint despite potential firing.",
+                        "Troy immediately quits his job.",
+                        "Troy asks Rose to intervene."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.3", "RL.11-12.4"],
+                explanation: "Troy demonstrates courage by challenging authority despite the threat of being fired. He doesn't just complain—he asks direct questions and takes official action by going to the union, showing he's willing to risk his livelihood to confront racial injustice."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy frequently tells stories about his past—wrestling Death, playing baseball, confronting his boss.\n\nWhat function do these stories serve in developing the theme of dignity and respect?',
+                    options: [
+                        "They show Troy is dishonest and exaggerates.",
+                        "They establish Troy's need to be seen as powerful and worthy of respect in a world that denies him dignity.",
+                        "They prove Troy is stuck in the past.",
+                        "They demonstrate Troy's sense of humor."
+                    ],
+                    correct: 1
+                },
+                partB: {
+                    question: "Which observation best supports this thematic function?",
+                    options: [
+                        "Troy's stories are always brief and factual.",
+                        "Troy's stories consistently position him as a hero who overcame impossible odds.",
+                        "Troy never tells stories in front of his family.",
+                        "Troy's stories focus only on happy memories."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.2", "RL.11-12.3"],
+                explanation: "In a world that denies Black men dignity and respect, Troy uses storytelling to construct an identity of power and heroism. By positioning himself as someone who wrestled Death and challenged bosses, he claims the respect society withholds."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nRose listens to Troy\'s stories, supports him, but also gently challenges some of his decisions about Cory.\n\nHow does Rose\'s response to Troy reveal her perspective on family and change?',
+                    options: [
+                        "She believes Troy is always right and never questions him.",
+                        "She is completely passive and has no opinions.",
+                        "She balances support for Troy with recognition that times have changed and new opportunities exist.",
+                        "She wants to leave Troy and start over."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which moment best illustrates Rose's balanced perspective?",
+                    options: [
+                        "Rose never speaks in Act I.",
+                        'Rose says "Times have changed" while still showing loyalty to Troy.',
+                        "Rose immediately sides with Cory against Troy.",
+                        "Rose refuses to listen to Troy's concerns."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.3", "RL.11-12.6"],
+                explanation: "Rose demonstrates a nuanced perspective: she respects Troy's experiences and supports him, but she also recognizes that 'times have changed' and opportunities may exist for Cory that weren't available to Troy. She balances loyalty with hope for progress."
+            }
+        ];
+
+        // Add Hard tier questions (all 8)
+        questionBank[3] = [
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy argues that providing food, shelter, and clothes proves his love, even without saying "I like you."\n\nWhich statement best evaluates Troy\'s reasoning in the excerpt?',
+                    options: [
+                        "His reasoning is logically consistent, but it narrows love to obligation and dismisses emotional needs.",
+                        "His reasoning is unsupported because he provides no examples of responsibility.",
+                        "His reasoning is irrelevant because Cory never mentions love.",
+                        "His reasoning is purely comedic."
+                    ],
+                    correct: 0
+                },
+                partB: {
+                    question: "Which detail most strengthens the evaluation in Part A?",
+                    options: [
+                        "Troy refuses to discuss Cory's feelings.",
+                        "Troy lists daily provisions as evidence.",
+                        "Troy equates duty with fatherhood.",
+                        "All of the above."
+                    ],
+                    correct: 3
+                },
+                standards: ["RL.11-12.3", "RL.11-12.6", "RI.11-12.8"],
+                explanation: "Troy's argument is internally consistent—he does provide materially—but it's limited. He refuses emotional discussion, cites only provisions, and reduces fatherhood to duty. All evidence shows he has a logical but narrow framework that ignores Cory's emotional needs."
+            },
+            {
+                partA: {
+                    question: 'Read the excerpt from Fences (Act I).\n\nTroy insists: "I\'m the boss...I do the only saying what counts."\n\nWhich counterclaim most directly challenges Troy\'s position in the excerpt?',
+                    options: [
+                        "Rose should leave the family home immediately.",
+                        "Authority should never be questioned under any circumstances.",
+                        "Cory should quit football to avoid conflict.",
+                        "Authority is strengthened when leaders listen and share decision-making."
+                    ],
+                    correct: 3
+                },
+                partB: {
+                    question: "Which rebuttal best defends Cory's need for agency while still acknowledging responsibility?",
+                    options: [
+                        "Cory can respect rules while also pursuing opportunities that prepare him for adulthood.",
+                        "Cory should abandon his goals because the world is unfair.",
+                        "Cory should avoid all conflict by staying silent.",
+                        "Cory should obey without question to prove respect."
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.3", "RI.11-12.8", "RI.11-12.9"],
+                explanation: "The strongest counterclaim challenges Troy's unilateral authority by suggesting shared decision-making strengthens families. The best rebuttal balances Cory's need for agency with responsibility—he can follow rules AND pursue growth, showing respect doesn't require abandoning dreams."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nConsidering Troy\'s experiences with racism in baseball, his workplace discrimination, and his treatment of Cory, which statement best evaluates Wilson\'s complex message about how oppression affects those who experience it?',
+                    options: [
+                        "Oppression always makes people stronger and more resilient.",
+                        "Oppression has no lasting effects on those who experience it.",
+                        "Oppression can lead victims to inadvertently perpetuate control and limitation, even while resisting injustice elsewhere.",
+                        "Oppression only affects individuals, never their families."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which pattern from Act I best supports this evaluation?",
+                    options: [
+                        "Troy challenges racism at work but limits Cory's opportunities at home.",
+                        "Troy never experiences any oppression.",
+                        "Troy treats everyone in his family exactly the same way.",
+                        "Troy's past has no influence on his present behavior."
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.2", "RL.11-12.3", "RL.11-12.6"],
+                explanation: "Wilson shows the complex cycle of oppression: Troy courageously fights discrimination at work, yet replicates controlling behavior at home by limiting Cory's agency. He resists being controlled while controlling others—showing how trauma can lead victims to unconsciously adopt oppressive patterns."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nHow does Wilson use the fence as a central motif to develop contrasting views of protection and connection?',
+                    options: [
+                        "The fence only represents positive boundaries.",
+                        "The fence means the same thing to every character.",
+                        "Rose sees the fence as gathering family inward, while Troy builds emotional fences that push others away—creating tragic irony.",
+                        "The fence has no symbolic meaning in the play."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which structural pattern in Act I best illustrates this contrast?",
+                    options: [
+                        'Rose repeatedly asks Troy to build the fence while Troy repeatedly establishes verbal and emotional barriers ("I\'m the boss," refusing to discuss feelings).',
+                        "Rose and Troy never discuss the fence.",
+                        "Troy eagerly builds the fence without any conflict.",
+                        "The fence is built immediately in Scene 1."
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.2", "RL.11-12.5", "RL.11-12.6"],
+                explanation: "Wilson creates structural irony: Rose wants a physical fence for protection and togetherness, while Troy simultaneously builds emotional fences (asserting authority, refusing intimacy) that isolate him. The motif operates in contrasting directions throughout Act I, creating tragic irony."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nCompare Troy\'s relationship with Lyons and his relationship with Cory. What does this comparison reveal about Troy\'s evolving views on responsibility and opportunity?',
+                    options: [
+                        "Troy treats Lyons and Cory identically.",
+                        "Troy is more lenient with Cory than with Lyons.",
+                        "Troy questions Lyons' music but has already made the choice—with Cory, he actively prevents opportunity, showing increasingly rigid control as he ages.",
+                        "Troy supports both sons' dreams equally."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which evidence best supports this comparison?",
+                    options: [
+                        "Troy criticizes Lyons' choices but Lyons is already independent; Troy prohibits Cory from even meeting the recruiter.",
+                        "Troy gives both sons unlimited freedom.",
+                        "Troy never speaks to either son.",
+                        "Lyons and Cory never appear in Act I."
+                    ],
+                    correct: 0
+                },
+                standards: ["RL.11-12.2", "RL.11-12.3", "RI.11-12.9"],
+                explanation: "Troy's control intensifies across generations: Lyons already chose music and Troy merely disapproves, but with Cory, Troy actively blocks opportunity by refusing to sign and sending away the recruiter. This comparison shows Troy's protectiveness has hardened into preemptive control."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nHow does Wilson structure Act I to develop the inevitability of conflict between Troy and Cory?',
+                    options: [
+                        "Wilson shows Troy and Cory immediately resolving all disagreements.",
+                        "Wilson builds escalating confrontations—workplace success, football prohibition, final baseball warning—each raising stakes while delaying resolution.",
+                        "Wilson presents Troy and Cory as having no relationship.",
+                        "Wilson resolves all conflicts by the end of Act I."
+                    ],
+                    correct: 1
+                },
+                partB: {
+                    question: "How does the final image of Act I ('strike one...lights fade') contribute to this structure?",
+                    options: [
+                        "It provides complete resolution and closure.",
+                        "It establishes a counting system toward inevitable confrontation, leaving audience in suspense about 'strike two' and 'strike three.'",
+                        "It shows Troy has forgiven Cory.",
+                        "It introduces an entirely new conflict."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.5", "RL.11-12.6", "RI.11-12.7"],
+                explanation: "Wilson structures Act I as progressive escalation: Troy wins at work (empowered), blocks Cory's football (exercising control), then establishes the 'strike' system. The fadeout on 'strike one' creates a counting structure—audience knows strikes two and three are coming, building inevitable tension."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nEvaluate Rose\'s position in the family power structure. How does Wilson develop her as both subordinate to Troy and essential to the family\'s survival?',
+                    options: [
+                        "Rose has no power and no importance in the family.",
+                        "Rose has complete control over all family decisions.",
+                        "Rose operates within Troy's authority structure but maintains moral center, provides emotional labor, and advocates for others—showing power can exist within constraint.",
+                        "Rose and Troy share equal decision-making power."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which pattern from Act I best illustrates Rose's complex position?",
+                    options: [
+                        "Rose never speaks in Act I.",
+                        "Rose defers to Troy's final decisions but advocates for Cory, feeds the family, and maintains spiritual practice—essential work that sustains everyone.",
+                        "Rose makes all decisions without consulting Troy.",
+                        "Rose has no influence on any family member."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.2", "RL.11-12.6", "RI.11-12.8"],
+                explanation: "Wilson presents Rose's power as complex: she doesn't override Troy's authority but her emotional labor (feeding, mediating, praying) holds the family together. She advocates for Cory and challenges Troy's views, showing that power exists in caregiving and moral leadership, not just formal authority."
+            },
+            {
+                partA: {
+                    question: 'Read Act I of Fences as a whole.\n\nSynthesizing Troy\'s workplace challenge, his death story, and his treatment of Cory, what is Wilson\'s most sophisticated message about masculinity, control, and survival?',
+                    options: [
+                        "Masculine control is always positive and protective.",
+                        "Men should never exercise any authority.",
+                        "Survival strategies that were necessary to resist oppression can become harmful when applied to family—control that protects in hostile workplaces can suffocate at home.",
+                        "Troy's behavior has no connection to his experiences with racism."
+                    ],
+                    correct: 2
+                },
+                partB: {
+                    question: "Which synthesis of evidence best supports this sophisticated reading?",
+                    options: [
+                        "Troy shows identical behavior at work and at home with no variation.",
+                        "Troy's confrontational stance helps him challenge workplace racism but his controlling approach with Cory limits his son's growth—same strategy, different contexts, different outcomes.",
+                        "Troy is purely villainous with no understandable motivations.",
+                        "Troy never exercises control in any situation."
+                    ],
+                    correct: 1
+                },
+                standards: ["RL.11-12.2", "RL.11-12.5", "RL.11-12.6"],
+                explanation: "Wilson's sophisticated message: Troy's assertive, controlling masculine identity was essential for survival and resistance in racist workplaces—but that same controlling approach damages family relationships. Strategies that protect in hostile systems can harm in intimate ones. Context matters."
+            }
+        ];
+
+        // Helper Functions
+        function getRandomQuestion(diff) {
+            const questions = questionBank[diff];
+            const availableQuestions = questions.filter((_, idx) => 
+                !state.answeredQuestions.some(aq => aq.difficulty === diff && aq.index === idx)
+            );
+            
+            if (availableQuestions.length === 0) {
+                if (diff === 2) {
+                    const hardAvailable = questionBank[3].filter((_, idx) => 
+                        !state.answeredQuestions.some(aq => aq.difficulty === 3 && aq.index === idx)
+                    );
+                    const easyAvailable = questionBank[1].filter((_, idx) => 
+                        !state.answeredQuestions.some(aq => aq.difficulty === 1 && aq.index === idx)
+                    );
+                    
+                    if (hardAvailable.length > 0) return getRandomQuestion(3);
+                    if (easyAvailable.length > 0) return getRandomQuestion(1);
+                }
+                return null;
+            }
+            
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            const originalIndex = questions.indexOf(availableQuestions[randomIndex]);
+            return { ...availableQuestions[randomIndex], difficulty: diff, originalIndex };
+        }
+
+        function getDifficultyLabel(diff) {
+            return { 1: 'Foundation', 2: 'Proficient', 3: 'Advanced' }[diff] || 'Proficient';
+        }
+
+        function getDifficultyClass(diff) {
+            return { 1: 'badge-foundation', 2: 'badge-proficient', 3: 'badge-advanced' }[diff] || 'badge-proficient';
+        }
+
+        function saveToLocalStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (error) {
+                console.error('Failed to save to localStorage:', error);
+            }
+        }
+
+        function getFromLocalStorage(key) {
+            try {
+                const item = localStorage.getItem(key);
+                return item ? JSON.parse(item) : null;
+            } catch (error) {
+                console.error('Failed to get from localStorage:', error);
+                return null;
+            }
+        }
+
+        function getAllResults() {
+            const results = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fences_result_')) {
+                    const result = getFromLocalStorage(key);
+                    if (result) results.push(result);
+                }
+            }
+            return results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        }
+
+        function saveResults() {
+            const endTime = Date.now();
+            const timeSpent = Math.round((endTime - state.startTime) / 1000 / 60);
+            
+            const correctAnswers = state.answers.filter(a => a.bothCorrect).length;
+            const percentage = Math.round((correctAnswers / 35) * 100);
+            
+            const standardsCovered = [...new Set(state.answers.flatMap(a => a.standards))].sort().join(', ');
+            
+            const result = {
+                studentName: state.studentName,
+                classPeriod: state.classPeriod,
+                teacher: state.teacher,
+                campus: state.campus,
+                score: state.score,
+                correctAnswers,
+                totalQuestions: 35,
+                percentage,
+                timeSpent,
+                timestamp: new Date().toISOString(),
+                standardsCovered,
+                answers: state.answers
+            };
+
+            saveToLocalStorage(`fences_result_${Date.now()}_${state.studentName.replace(/\s/g, '_')}`, result);
+        }
+
+        function exportToCSV() {
+            const results = getAllResults();
+            const headers = ['Student Name', 'Class Period', 'Teacher', 'Campus', 'Score', 'Correct Answers', 'Total Questions', 'Percentage', 'Time Spent (min)', 'Standards Covered', 'Date', 'Time'];
+            const rows = results.map(r => {
+                const date = new Date(r.timestamp);
+                return [
+                    `"${r.studentName}"`,
+                    r.classPeriod || 'N/A',
+                    `"${r.teacher || 'N/A'}"`,
+                    `"${r.campus || 'N/A'}"`,
+                    r.score,
+                    r.correctAnswers,
+                    r.totalQuestions,
+                    `${r.percentage}%`,
+                    r.timeSpent,
+                    `"${r.standardsCovered || 'N/A'}"`,
+                    date.toLocaleDateString(),
+                    date.toLocaleTimeString()
+                ];
+            });
+            
+            const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `fences_njgpa_results_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function handleAnswerA(answerIndex) {
+            if (state.showFeedbackA || !state.currentQ) return;
+            state.selectedAnswerA = answerIndex;
+            state.showFeedbackA = true;
+            render();
+        }
+
+        function handleAnswerB(answerIndex) {
+            if (state.showFeedbackB || !state.currentQ) return;
+            state.selectedAnswerB = answerIndex;
+            state.showFeedbackB = true;
+            render();
+        }
+
+        // Make functions globally accessible
+        window.handleAnswerA = handleAnswerA;
+        window.handleAnswerB = handleAnswerB;
+        window.handleNextQuestion = handleNextQuestion;
+        window.handleRestart = handleRestart;
+        window.exportToCSV = exportToCSV;
+
+        function handleStartTest() {
+            if (state.studentName.trim() && state.classPeriod && state.teacher.trim() && state.campus) {
+                state.view = 'test';
+                state.startTime = Date.now();
+                state.currentQ = getRandomQuestion(state.difficulty);
+                render();
+            }
+        }
+
+        function handleNextQuestion() {
+            if (state.studentName.trim() && state.classPeriod && state.teacher.trim() && state.campus) {
+                state.view = 'test';
+                state.startTime = Date.now();
+                state.currentQ = getRandomQuestion(state.difficulty);
+                render();
+            }
+        }
+
+        function handleAnswerA(answerIndex) {
+            if (state.showFeedbackA || !state.currentQ) return;
+            state.selectedAnswerA = answerIndex;
+            state.showFeedbackA = true;
+            render();
+        }
+
+        function handleAnswerB(answerIndex) {
+            if (state.showFeedbackB || !state.currentQ) return;
+            state.selectedAnswerB = answerIndex;
+            state.showFeedbackB = true;
+            render();
+        }
+
+        function handleNextQuestion() {
+            if (state.currentPart === 'A' && state.showFeedbackA) {
+                state.currentPart = 'B';
+                render();
+                return;
+            }
+
+            if (state.currentPart === 'B' && state.showFeedbackB) {
+                const bothCorrect = parseInt(state.selectedAnswerA) === parseInt(state.currentQ.partA.correct) && 
+                                  parseInt(state.selectedAnswerB) === parseInt(state.currentQ.partB.correct);
+                
+                console.log('Part A: Selected', state.selectedAnswerA, 'Correct', state.currentQ.partA.correct);
+                console.log('Part B: Selected', state.selectedAnswerB, 'Correct', state.currentQ.partB.correct);
+                console.log('Both Correct?', bothCorrect);
+                
+                const answerRecord = {
+                    question: state.currentQ.partA.question,
+                    partASelected: state.selectedAnswerA,
+                    partACorrect: state.currentQ.partA.correct,
+                    partBSelected: state.selectedAnswerB,
+                    partBCorrect: state.currentQ.partB.correct,
+                    bothCorrect,
+                    difficulty: state.currentQ.difficulty,
+                    standards: state.currentQ.standards
+                };
+                state.answers.push(answerRecord);
+                
+                if (bothCorrect) {
+                    state.score += state.currentQ.difficulty * 10;
+                    state.consecutiveCorrect++;
+                    state.consecutiveWrong = 0;
+                    
+                    if (state.consecutiveCorrect >= 2 && state.difficulty < 3) {
+                        state.difficulty++;
+                    }
+                } else {
+                    state.consecutiveWrong++;
+                    state.consecutiveCorrect = 0;
+                    
+                    if (state.consecutiveWrong >= 2 && state.difficulty > 1) {
+                        state.difficulty--;
+                    }
+                }
+
+                state.answeredQuestions.push({ 
+                    difficulty: state.currentQ.difficulty, 
+                    index: state.currentQ.originalIndex 
+                });
+
+                if (state.currentQuestion >= 34) {
+                    saveResults();
+                    state.view = 'results';
+                    render();
+                    return;
+                }
+
+                const nextQ = getRandomQuestion(state.difficulty);
+                if (!nextQ) {
+                    saveResults();
+                    state.view = 'results';
+                    render();
+                    return;
+                }
+
+                state.currentQ = nextQ;
+                state.currentQuestion++;
+                state.currentPart = 'A';
+                state.selectedAnswerA = null;
+                state.selectedAnswerB = null;
+                state.showFeedbackA = false;
+                state.showFeedbackB = false;
+                render();
+            }
+        }
+
+        function handleDashboard() {
+            state.view = 'dashboard';
+            render();
+        }
+
+        function handleRestart() {
+            state.view = 'welcome';
+            state.studentName = '';
+            state.classPeriod = '';
+            state.teacher = '';
+            state.campus = '';
+            state.currentQuestion = 0;
+            state.score = 0;
+            state.difficulty = 1;
+            state.currentPart = 'A';
+            state.selectedAnswerA = null;
+            state.selectedAnswerB = null;
+            state.showFeedbackA = false;
+            state.showFeedbackB = false;
+            state.consecutiveCorrect = 0;
+            state.consecutiveWrong = 0;
+            state.answeredQuestions = [];
+            state.answers = [];
+            state.startTime = null;
+            state.currentQ = null;
+            render();
+        }
+
+        // Render Functions
+        function renderWelcomeScreen() {
+            return `
+                <div class="welcome-screen">
+                    <div class="title-section">
+                        <div class="book-icon">📖</div>
+                        <h1 class="main-title">FENCES</h1>
+                        <div class="divider"></div>
+                        <p class="subtitle">by August Wilson</p>
+                        <p class="description">NJGPA Adaptive Practice Assessment</p>
+                    </div>
+
+                    <div class="welcome-card">
+                        <h2>Welcome, Scholar</h2>
+                        <p>This adaptive assessment contains <strong>35 Part A/Part B question pairs</strong> about Act 1 of <em>Fences</em>. The test adjusts to your performance, becoming more challenging as you demonstrate mastery.</p>
+                        <p>Each question has two parts. Answer Part A, then Part B. Both parts must be correct for the question to count toward your adaptive progress.</p>
+
+                        <div style="margin-top: 2rem;">
+                            <div class="form-group">
+                                <label>Student Name:</label>
+                                <input type="text" id="studentName" placeholder="First and Last Name" value="${state.studentName}">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Class Period:</label>
+                                <select id="classPeriod">
+                                    <option value="">Select Period</option>
+                                    ${[1,2,3,4,5,6,7,8,9].map(p => `<option value="${p}" ${state.classPeriod == p ? 'selected' : ''}>Period ${p}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Teacher:</label>
+                                <input type="text" id="teacher" placeholder="Teacher Name" value="${state.teacher}">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Campus:</label>
+                                <select id="campus">
+                                    <option value="">Select Campus</option>
+                                    <option value="Colt Street" ${state.campus === 'Colt Street' ? 'selected' : ''}>Colt Street</option>
+                                    <option value="Asbury Park" ${state.campus === 'Asbury Park' ? 'selected' : ''}>Asbury Park</option>
+                                    <option value="Westervelt" ${state.campus === 'Westervelt' ? 'selected' : ''}>Westervelt</option>
+                                </select>
+                            </div>
+
+                            <p class="form-note">All fields required. Your results will be saved and visible to your teacher.</p>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" id="startBtn" ${!state.studentName || !state.classPeriod || !state.teacher || !state.campus ? 'disabled' : ''}>
+                                Begin Test
+                            </button>
+                            <button class="btn btn-secondary" id="dashboardBtn">
+                                👥 Dashboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem; color: #57534e;">
+                        <p style="font-size: 0.875rem;">11th Grade • NJGPA Preparation • Cambium-Style Format</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTestScreen() {
+            if (!state.currentQ) return '<div class="container"><p>Loading question...</p></div>';
+
+            const currentPartData = state.currentPart === 'A' ? state.currentQ.partA : state.currentQ.partB;
+            const selectedAnswer = state.currentPart === 'A' ? state.selectedAnswerA : state.selectedAnswerB;
+            const showFeedback = state.currentPart === 'A' ? state.showFeedbackA : state.showFeedbackB;
+
+            return `
+                <div class="test-screen">
+                    <div class="test-header">
+                        <div class="test-info">
+                            <h1>Fences NJGPA Practice</h1>
+                            <p>${state.studentName} • ${state.teacher} • Period ${state.classPeriod}</p>
+                            <p style="font-size: 0.875rem;">Question ${state.currentQuestion + 1} of 35 • Part ${state.currentPart}</p>
+                        </div>
+                        <div class="score-box">
+                            <div class="score-label">SCORE</div>
+                            <div class="score-value">${state.score}</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${((state.currentQuestion + (state.currentPart === 'B' ? 0.5 : 0)) / 35) * 100}%"></div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="badge-group">
+                            <div class="badge ${getDifficultyClass(state.difficulty)}">
+                                📖 ${getDifficultyLabel(state.difficulty)}
+                            </div>
+                            <div class="badge badge-part">
+                                Part ${state.currentPart}
+                            </div>
+                        </div>
+
+                        <div class="question-text">${currentPartData.question}</div>
+
+                        <div class="options">
+                            ${currentPartData.options.map((option, idx) => {
+                                const isSelected = selectedAnswer === idx;
+                                const isCorrect = idx === currentPartData.correct;
+                                const showCorrect = showFeedback && isCorrect;
+                                const showWrong = showFeedback && isSelected && !isCorrect;
+
+                                let optionClass = 'option';
+                                if (showFeedback) optionClass += ' option-disabled';
+                                if (showCorrect) optionClass += ' option-correct';
+                                else if (showWrong) optionClass += ' option-wrong';
+                                else if (isSelected) optionClass += ' option-selected';
+
+                                return `
+                                    <div class="${optionClass}" onclick="${showFeedback ? '' : `handleAnswer${state.currentPart}(${idx})`}">
+                                        ${option}
+                                        ${showCorrect ? ' ✓' : ''}
+                                        ${showWrong ? ' ✗' : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${showFeedback && state.currentPart === 'B' ? `
+                            <div class="explanation-box">
+                                <h3>Explanation</h3>
+                                <p>${state.currentQ.explanation}</p>
+                                <div class="standards-info">
+                                    <div class="standards-label">Standards Covered:</div>
+                                    <div class="standards-list">${state.currentQ.standards.join(', ')}</div>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${showFeedback ? `
+                            <button class="btn btn-primary" onclick="handleNextQuestion()">
+                                ${state.currentPart === 'A' ? 'Continue to Part B' : state.currentQuestion >= 34 ? 'View Results' : 'Next Question'}
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResultsScreen() {
+            const correctAnswers = state.answers.filter(a => a.bothCorrect).length;
+            const percentage = Math.round((correctAnswers / 35) * 100);
+            const timeSpent = Math.round((Date.now() - state.startTime) / 1000 / 60);
+
+            let icon = '📖';
+            let feedback = '';
+            
+            if (percentage >= 85) {
+                icon = '✓';
+                feedback = '<strong>Excellent work!</strong> You demonstrated strong mastery of Act 1\'s themes, characterization, symbolism, and textual evidence skills. Your analysis shows sophisticated understanding of Wilson\'s craft and NJSLA-level thinking.';
+            } else if (percentage >= 70) {
+                icon = '🏆';
+                feedback = '<strong>Good effort!</strong> You show solid understanding of the text. Review Part B evidence selection and practice connecting textual details to broader interpretations. Focus on Wilson\'s use of symbolism and character development.';
+            } else {
+                icon = '📖';
+                feedback = '<strong>Keep working!</strong> Review Act 1 carefully. Focus on understanding how textual evidence supports claims, Troy\'s complex motivations, the fence symbolism, and Wilson\'s thematic messages about responsibility, racism, and family dynamics.';
+            }
+
+            return `
+                <div class="results-screen">
+                    <div class="results-card">
+                        <div class="results-icon">${icon}</div>
+                        <h1 class="results-title">Test Complete</h1>
+                        <p class="results-student">${state.studentName}</p>
+                        <p class="results-student" style="font-size: 1rem;">${state.teacher} • Period ${state.classPeriod} • ${state.campus}</p>
+                        <p style="font-size: 0.875rem; color: #57534e; margin-top: 0.5rem;">Your results have been saved</p>
+
+                        <div class="score-display">
+                            <div class="score-item">
+                                <div class="score-item-label">TOTAL SCORE</div>
+                                <div class="score-item-value">${state.score}</div>
+                            </div>
+                            <div class="score-item">
+                                <div class="score-item-label">PERCENTAGE</div>
+                                <div class="score-item-value">${percentage}%</div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <div class="stat-label">CORRECT</div>
+                                <div class="stat-value stat-correct">${correctAnswers}</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">INCORRECT</div>
+                                <div class="stat-value stat-incorrect">${35 - correctAnswers}</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">TIME</div>
+                                <div class="stat-value stat-time">${timeSpent} min</div>
+                            </div>
+                        </div>
+
+                        <div class="feedback-box">
+                            <h3>Performance Analysis</h3>
+                            <p>${feedback}</p>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="handleRestart()">
+                            Return to Home
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDashboard() {
+            const results = getAllResults();
+            const avgScore = results.length > 0 ? Math.round(results.reduce((sum, r) => sum + r.percentage, 0) / results.length) : 0;
+            const highScore = results.length > 0 ? Math.max(...results.map(r => r.percentage)) : 0;
+            const avgTime = results.length > 0 ? Math.round(results.reduce((sum, r) => sum + r.timeSpent, 0) / results.length) : 0;
+
+            return `
+                <div class="container">
+                    <div class="dashboard-header">
+                        <div class="dashboard-title">
+                            <h1>Teacher Dashboard</h1>
+                            <p>Fences NJGPA Practice Assessment Results</p>
+                        </div>
+                        <div class="dashboard-actions">
+                            <button class="btn btn-primary" onclick="exportToCSV()" ${results.length === 0 ? 'disabled' : ''}>
+                                ⬇ Export CSV
+                            </button>
+                            <button class="btn btn-secondary" onclick="state.view = 'welcome'; render();">
+                                Back
+                            </button>
+                        </div>
+                    </div>
+
+                    ${results.length > 0 ? `
+                        <div class="stats-overview">
+                            <div class="overview-card">
+                                <div class="overview-label">TOTAL SUBMISSIONS</div>
+                                <div class="overview-value">${results.length}</div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="overview-label">AVERAGE SCORE</div>
+                                <div class="overview-value">${avgScore}%</div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="overview-label">HIGHEST SCORE</div>
+                                <div class="overview-value">${highScore}%</div>
+                            </div>
+                            <div class="overview-card">
+                                <div class="overview-label">AVG TIME</div>
+                                <div class="overview-value">${avgTime} min</div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="results-table-container">
+                        ${results.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">📖</div>
+                                <p style="font-size: 1.25rem;">No results yet. Students haven't completed the test.</p>
+                            </div>
+                        ` : `
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th class="center">Period</th>
+                                        <th>Teacher</th>
+                                        <th>Campus</th>
+                                        <th class="center">Score</th>
+                                        <th class="center">Correct</th>
+                                        <th class="center">%</th>
+                                        <th class="center">Time</th>
+                                        <th class="center">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${results.map(result => {
+                                        const date = new Date(result.timestamp);
+                                        const isHigh = result.percentage >= 85;
+                                        const isMed = result.percentage >= 70 && result.percentage < 85;
+                                        const badgeClass = isHigh ? 'badge-high' : isMed ? 'badge-med' : 'badge-low';
+                                        
+                                        return `
+                                            <tr>
+                                                <td class="student-name">${result.studentName}</td>
+                                                <td class="center">${result.classPeriod || 'N/A'}</td>
+                                                <td>${result.teacher || 'N/A'}</td>
+                                                <td>${result.campus || 'N/A'}</td>
+                                                <td class="center" style="font-family: monospace; font-weight: 700;">${result.score}</td>
+                                                <td class="center">${result.correctAnswers}/35</td>
+                                                <td class="center">
+                                                    <span class="percentage-badge ${badgeClass}">
+                                                        ${isHigh ? '🏆 ' : ''}${result.percentage}%
+                                                    </span>
+                                                </td>
+                                                <td class="center">${result.timeSpent} min</td>
+                                                <td class="center" style="font-size: 0.875rem;">
+                                                    ${date.toLocaleDateString()}<br>
+                                                    ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            let content = '';
+            if (state.view === 'welcome') content = renderWelcomeScreen();
+            else if (state.view === 'test') content = renderTestScreen();
+            else if (state.view === 'results') content = renderResultsScreen();
+            else if (state.view === 'dashboard') content = renderDashboard();
+
+            app.innerHTML = content;
+
+            // Add event listeners for welcome screen
+            if (state.view === 'welcome') {
+                const nameInput = document.getElementById('studentName');
+                const periodSelect = document.getElementById('classPeriod');
+                const teacherInput = document.getElementById('teacher');
+                const campusSelect = document.getElementById('campus');
+                const startBtn = document.getElementById('startBtn');
+                const dashboardBtn = document.getElementById('dashboardBtn');
+
+                if (nameInput) nameInput.oninput = (e) => { state.studentName = e.target.value; render(); };
+                if (periodSelect) periodSelect.onchange = (e) => { state.classPeriod = e.target.value; render(); };
+                if (teacherInput) teacherInput.oninput = (e) => { state.teacher = e.target.value; render(); };
+                if (campusSelect) campusSelect.onchange = (e) => { state.campus = e.target.value; render(); };
+                if (startBtn) startBtn.onclick = handleStartTest;
+                if (dashboardBtn) dashboardBtn.onclick = handleDashboard;
+            }
+        }
+
+        // Initialize app
+        render();
+    </script>
+</body>
+</html>
